@@ -13,6 +13,31 @@ This is the target end-state: the complete onboarding procedure a VA follows for
 - Open intake submission on onboarding dashboard (`app.revwhisper.com/dashboard/onboarding`) `[EXISTS — needs fixes, Task #0a]`
 - Verify all fields populated: client name, email, PMS provider, co-host access confirmed, listing URLs, drive link, lowest nightly rate, last yaers nights available, 12 month revenue
 
+### 1.3 Airbnb Co-Host Access
+
+- Verify client has added RevWhisper as co-host with full permissions
+- If not done → send co-host tutorial Loom `[NEEDS — Task #0a]`
+- Accept invite and verify all permissions active
+- Get property address from co-host access (needed for AirDNA Rentalizer input)
+
+### 1.4 PMS Credentials -> Verify login for pms is created (password saved in 1password)
+
+- Log into client's PMS using credentials from Supabase Vault
+- Verify all permissions active
+- Store credentials in 1Password (when set up)
+- **Sub-SOP:** `sops/pms-access-setup.md` `[NEEDS]`
+
+### 1.5 Download Client Photos & Materials -> Verify all photos in our google drive
+
+- Size limit? 
+  - 100mg / photo - 50mg / image?
+  - 1 gb / upload -
+- Up limit, add video upload
+- Download all photos from client-provided drive link
+- Store in client folder (Google Drive / SharePoint)
+- Upload to Supabase Storage for persistent access
+- **Sub-SOP:** `sops/download-client-assets.md` `[NEEDS]`
+
 ### 1.2 Provision Client in RevWhisper OS
 
 - Automatic: intake submission bridges into OS via webhook, creating client + listings with "onboarding" status `[NEEDS — Task #0b / #2]`
@@ -21,27 +46,6 @@ This is the target end-state: the complete onboarding procedure a VA follows for
 - Configure rank config (pull days, primary guest count, 90-day horizon)
 - **Tool:** OS onboarding checklist view `[NEEDS — Task #2b]`
 - **Sub-SOP:** `sops/provision-client-in-os.md` `[NEEDS]`
-
-### 1.3 Airbnb Co-Host Access
-
-- Verify client has added RevWhisper as co-host with full permissions
-- If not done → send co-host tutorial Loom `[NEEDS — Task #0a]`
-- Accept invite and verify all permissions active
-- Get property address from co-host access (needed for AirDNA Rentalizer input)
-
-### 1.4 PMS Credentials
-
-- Log into client's PMS using credentials from Supabase Vault
-- Verify all permissions active
-- Store credentials in 1Password (when set up)
-- **Sub-SOP:** `sops/pms-access-setup.md` `[NEEDS]`
-
-### 1.5 Download Client Photos & Materials
-
-- Download all photos from client-provided drive link
-- Store in client folder (Google Drive / SharePoint)
-- Upload to Supabase Storage for persistent access
-- **Sub-SOP:** `sops/download-client-assets.md` `[NEEDS]`
 
 ### 1.6 Revenue Baseline
 
@@ -83,14 +87,14 @@ This is the target end-state: the complete onboarding procedure a VA follows for
 - **Sub-SOP:** `sops/run-review-analysis.md` `[NEEDS]`
 - **Output:** Structured review themes per listing (stored in `review_analyses` table)
 
-### 2.3 PMS / Booking Data Analysis -> Maybe?
+### 2.3 PMS / Booking Data Analysis -> Not before onboarding
 
 - Explore past booking data in PMS
 - Document: avg guest count, booking composition, connected OTAs, booking patterns, anomalies
 - **Template:** `sops/templates/pms-findings-template.md` `[NEEDS — Task #14]`
 - **Output:** Completed PMS findings template per listing
 
-### 2.4 Pricing Configuration Audit -> If we have it from previous, otherwise document pricing from Airbnb / Guesty?
+### 2.4 Pricing Configuration Audit -> If we have it from previous, otherwise document pricing from Airbnb / Guesty? -> Onboarding Call
 
 - Document current pricing setup from PMS / PriceLabs / Airbnb
 - **Template:** `sops/templates/pricing-config-template.md` `[NEEDS — Task #15]`
@@ -103,10 +107,6 @@ This is the target end-state: the complete onboarding procedure a VA follows for
 - **Tool:** RevWhisper OS `/listing/[id]` → Ranking tab `[EXISTS — needs deployment, Task #1]`
 - **Sub-SOP:** `sops/pull-search-rankings.md` `[NEEDS]`
 - **Output:** Rank baseline data viewable in OS
-
-
-
-
 
 ### 2.6 Revenue Projection + Comp Set + Market Analysis -> Bryan to Write
 
@@ -162,8 +162,6 @@ This is the most complex and important part of onboarding prep. Produces the rev
 2. Qualitative understanding of comps
 3. Quantitative understanding of the market
 
-
-
 ### 2.7 Photo Audit -> Photo Audit skill build? (Define output of skill)
 
 - Run photo audit skill
@@ -180,8 +178,6 @@ This is the most complex and important part of onboarding prep. Produces the rev
 - **Skill:** `/bootstrap-listing-photos <listing_code>` `[EXISTS]`
 - **Sub-SOP:** `sops/bootstrap-listing-photos.md` `[NEEDS]`
 - **Prerequisite:** Photo storage improvement `[Task #6]`
-
-
 
 ### 2.9 Assemble Onboarding Report
 
@@ -275,28 +271,6 @@ This is the most complex and important part of onboarding prep. Produces the rev
 
 - Apply VRBO / other OTA pricing through PMS
 - **Note:** Primary optimization is Airbnb; PMS used for other channel pricing
-
----
-
-## Phase 6: Post-Implementation QA
-
-### 6.1 Verify All Changes
-
-- Walk through every approved change, confirm live
-- Screenshot implemented state for records
-- **Sub-SOP:** `sops/post-implementation-qa.md` `[NEEDS]`
-
-### 6.2 Post-Implementation Rank Pull
-
-- Pull fresh rankings from OS after changes are live
-- Compare to baseline
-- **Tool:** OS Rank Check tab `[EXISTS — needs deployment]`
-
-### 6.3 Client Confirmation
-
-- Send implementation summary email
-- Confirm handoff to monthly service
-- **Template:** `sops/templates/emails/implementation-summary.md` `[NEEDS — Task #12]`
 
 ---
 
